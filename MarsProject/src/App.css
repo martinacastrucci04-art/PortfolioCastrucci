@@ -60,7 +60,6 @@ a:focus-visible {
 .contact-eyebrow,
 .about-page-eyebrow,
 .projects-eyebrow,
-.illustration-eyebrow,
 .modelling-eyebrow {
   display: block;
   margin-bottom: 22px;
@@ -79,7 +78,6 @@ a:focus-visible {
 .contact-heading h2,
 .about-page-text h1,
 .projects-heading h1,
-.illustration-heading h1,
 .modelling-title-row h1 {
   margin: 0;
   color: var(--text);
@@ -336,10 +334,6 @@ a:focus-visible {
     color 0.3s ease;
 }
 
-/* =========================
-   ABOUT PAGE
-========================= */
-
 .about-page {
   width: 100%;
   max-width: 1500px;
@@ -540,16 +534,6 @@ a:focus-visible {
   z-index: 1;
 }
 
-.project-category-label {
-  display: block;
-  margin-bottom: 12px;
-  color: var(--burgundy-light);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-}
-
 .project-category h2 {
   margin: 0;
   color: var(--text);
@@ -611,125 +595,6 @@ a:focus-visible {
 .project-category--cover .project-category-number,
 .project-category--cover .project-category-arrow {
   color: rgba(255, 255, 255, 0.75);
-}
-
-.illustration-page {
-  width: 100%;
-  max-width: 1500px;
-  min-height: calc(100vh - 105px);
-  min-height: calc(100dvh - 105px);
-  margin: 0 auto;
-  padding: 100px 46px 120px;
-}
-
-.illustration-heading {
-  margin-bottom: 70px;
-  display: grid;
-  grid-template-columns: 1fr 0.8fr;
-  align-items: end;
-  gap: 80px;
-}
-
-.illustration-heading h1 {
-  font-size: clamp(80px, 9vw, 135px);
-  line-height: 0.8;
-}
-
-.illustration-heading p {
-  max-width: 520px;
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 15px;
-  font-weight: 300;
-  line-height: 1.9;
-}
-
-.illustration-projects {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
-
-.illustration-project {
-  color: var(--text);
-  text-decoration: none;
-}
-
-.illustration-project-placeholder {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--background-soft);
-  transition:
-    transform 0.4s ease,
-    border-color 0.4s ease,
-    background 0.4s ease;
-}
-
-.illustration-project-placeholder::before {
-  content: '';
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  border: 1px solid var(--burgundy);
-  border-radius: 50%;
-  opacity: 0;
-  transform: scale(0.5);
-  transition:
-    opacity 0.4s ease,
-    transform 0.5s ease;
-}
-
-.illustration-project-placeholder span {
-  position: relative;
-  z-index: 1;
-  color: var(--text-muted);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 50px;
-  font-weight: 500;
-  transition:
-    color 0.3s ease,
-    transform 0.3s ease;
-}
-
-.illustration-project-info {
-  padding: 22px 4px 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.illustration-project-type {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--burgundy-light);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 2.5px;
-}
-
-.illustration-project-info h2 {
-  margin: 0;
-  color: var(--text);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-  font-weight: 600;
-  transition: color 0.3s ease;
-}
-
-.illustration-project-arrow {
-  color: var(--text-muted);
-  font-size: 22px;
-  transition:
-    color 0.3s ease,
-    transform 0.3s ease;
 }
 
 .modelling-page {
@@ -929,31 +794,6 @@ a:focus-visible {
     transform: scale(1.06);
   }
 
-  .illustration-project:hover .illustration-project-placeholder {
-    border-color: var(--burgundy);
-    background: #21191b;
-    transform: translateY(-6px);
-  }
-
-  .illustration-project:hover .illustration-project-placeholder::before {
-    opacity: 0.35;
-    transform: scale(1);
-  }
-
-  .illustration-project:hover .illustration-project-placeholder span {
-    color: var(--burgundy);
-    transform: scale(1.1);
-  }
-
-  .illustration-project:hover .illustration-project-info h2 {
-    color: var(--burgundy);
-  }
-
-  .illustration-project:hover .illustration-project-arrow {
-    color: var(--burgundy);
-    transform: translate(5px, -5px);
-  }
-
   .modelling-item:hover {
     padding-left: 18px;
     padding-right: 18px;
@@ -1001,8 +841,6 @@ a:focus-visible {
   .nav-links {
     gap: 25px;
   }
-
-  /* HOME */
 
   .hero {
     padding: 80px 30px 100px;
@@ -1058,22 +896,6 @@ a:focus-visible {
 
   .project-category {
     min-height: 240px;
-  }
-
-  /* ILLUSTRATION */
-
-  .illustration-page {
-    padding: 70px 30px 100px;
-  }
-
-  .illustration-heading {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    margin-bottom: 55px;
-  }
-
-  .illustration-projects {
-    grid-template-columns: 1fr;
   }
 
   .modelling-page {
@@ -1268,42 +1090,6 @@ a:focus-visible {
   .project-category-arrow {
     top: 18px;
     right: 25px;
-  }
-
-  .illustration-page {
-    min-height: auto;
-    padding: 65px 22px 80px;
-  }
-
-  .illustration-heading {
-    gap: 28px;
-    margin-bottom: 45px;
-  }
-
-  .illustration-heading h1 {
-    font-size: clamp(65px, 18vw, 100px);
-  }
-
-  .illustration-heading p {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .illustration-projects {
-    gap: 40px;
-  }
-
-  .illustration-project-placeholder {
-    aspect-ratio: 4 / 3;
-    border-radius: 20px;
-  }
-
-  .illustration-project-info {
-    padding-top: 17px;
-  }
-
-  .illustration-project-info h2 {
-    font-size: 27px;
   }
 
   .modelling-page {
