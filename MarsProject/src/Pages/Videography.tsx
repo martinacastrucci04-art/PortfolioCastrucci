@@ -8,6 +8,7 @@ import {
   ProjectNav,
   ProjectSection,
 } from '../Components/ProjectDetail';
+import { withBase } from '../paths';
 import { projectDetailStyles as styles } from './projectDetailStyles';
 
 const project = {
@@ -30,7 +31,7 @@ const project = {
     { label: 'Actress', value: 'Lea Moeller' },
     { label: 'Storyboard', value: 'Sayonil Daspoddar' },
   ],
-  video: '/videos/EasyPixAdv.mp4',
+  video: withBase('/videos/EasyPixAdv.mp4'),
   embed: '',
   poster: EasyPixPoster,
   process: [

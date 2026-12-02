@@ -1,5 +1,6 @@
 import Headshot1 from '../assets/Headshot1.jpeg';
 import PageLayout from '../Components/PageLayout';
+import { withBase } from '../paths';
 
 const skills = [
   'Graphic Design',
@@ -49,7 +50,7 @@ function About() {
             </p>
 
             <a
-              href="/CV%20Martina%20Castrucci.pdf"
+              href={withBase('/CV%20Martina%20Castrucci.pdf')}
               download="Martina-Castrucci-CV.pdf"
               className="hero-button about-page-cv"
             >

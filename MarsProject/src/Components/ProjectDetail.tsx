@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { withBase } from '../paths';
+
 export type Detail = { label: string; value: string };
 export type ProcessStep = { step: string; text: string };
 export type NextProject = { label: string; title: string; href: string };
@@ -129,12 +131,12 @@ export function ProjectFigure({
 export function ProjectNav({ next }: { next: NextProject }) {
   return (
     <nav className="videography-nav">
-      <a href="/projects">
+      <a href={withBase('/projects')}>
         <span className="videography-nav-label">← Back</span>
         <span className="videography-nav-title">Projects</span>
       </a>
 
-      <a href={next.href}>
+      <a href={withBase(next.href)}>
         <span className="videography-nav-label">{next.label} →</span>
         <span className="videography-nav-title">{next.title}</span>
       </a>

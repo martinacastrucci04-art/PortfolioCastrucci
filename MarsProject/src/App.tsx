@@ -7,6 +7,7 @@ import PlantBuddy from './Pages/PlantBuddy';
 import Projects from './Pages/Projects';
 import SwordMaiden from './Pages/SwordMaiden';
 import Videography from './Pages/Videography';
+import { getRoute } from './paths';
 
 const routes: Record<string, ComponentType> = {
   '/about': About,
@@ -18,7 +19,7 @@ const routes: Record<string, ComponentType> = {
 };
 
 function App() {
-  const Page = routes[window.location.pathname] ?? Home;
+  const Page = routes[getRoute()] ?? Home;
 
   return <Page />;
 }

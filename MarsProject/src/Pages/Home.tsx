@@ -1,5 +1,6 @@
 import martinaPicture from '../assets/MartinaPicture.png';
 import PageLayout from '../Components/PageLayout';
+import { withBase } from '../paths';
 
 type ContactLink = {
   number: string;
@@ -51,7 +52,7 @@ function Home() {
               design, illustration and interactive experiences.
             </p>
 
-            <a href="/projects" className="hero-button">
+            <a href={withBase('/projects')} className="hero-button">
               Explore my work
               <span>→</span>
             </a>

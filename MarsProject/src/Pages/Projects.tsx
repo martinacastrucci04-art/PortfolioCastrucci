@@ -2,6 +2,7 @@ import EasyPixCover from '../assets/EASYPIXpic.png';
 import PlantBuddyCover from '../assets/PenPoster.png';
 import SwordMaidenCover from '../assets/SwordMaidenPic.png';
 import PageLayout from '../Components/PageLayout';
+import { withBase } from '../paths';
 
 type Project = {
   number: string;
@@ -53,7 +54,7 @@ function Projects() {
           {projects.map((project) => (
             <a
               key={project.number}
-              href={project.href}
+              href={withBase(project.href)}
               className={
                 project.cover
                   ? 'project-category project-category--cover'

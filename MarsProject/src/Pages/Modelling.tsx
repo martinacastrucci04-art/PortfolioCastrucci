@@ -1,4 +1,5 @@
 import PageLayout from '../Components/PageLayout';
+import { withBase } from '../paths';
 
 const items = [
   { number: '01', type: 'OBJECT DESIGN', title: 'Project One' },
@@ -28,7 +29,7 @@ function Modelling() {
           {items.map((item) => (
             <a
               key={item.number}
-              href={`/projects/modelling/project-${item.number}`}
+              href={withBase(`/projects/modelling/project-${item.number}`)}
               className="modelling-item"
             >
               <span className="modelling-number">{item.number}</span>
