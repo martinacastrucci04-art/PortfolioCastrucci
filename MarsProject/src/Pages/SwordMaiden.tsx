@@ -50,7 +50,6 @@ const project = {
 
   next: { label: 'Next project', title: 'Commercial', href: '/projects/Videography' },
 };
-// -------------------------------------------------------------------
 
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 
@@ -82,7 +81,6 @@ function SwordMaiden() {
           </dl>
 
           <div className="videography-intro">
-
             <div className="videography-about">
               <span className="videography-label">ABOUT THE PROJECT</span>
 

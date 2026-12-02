@@ -4,7 +4,6 @@ import Header from '../Components/Header';
 import EasyPixPoster from '../assets/EASYPIXpic.png';
 import { projectDetailStyles as styles } from './projectDetailStyles';
 
-// ---- MODIFICA QUI -------------------------------------------------
 const project = {
   title: 'Film Camera Ad',
   quote: 'Capturing the feeling of looking back at memories.',
@@ -25,14 +24,9 @@ const project = {
     { role: 'Actress', name: 'Lea Moeller' },
     { role: 'Storyboard', name: 'Sayonil Daspoddar' },
   ],
-  // File locale: mettilo in public/videos e scrivi '/videos/nome.mp4'
   video: '/videos/EasyPixAdv.mp4',
-  // Oppure YouTube/Vimeo: 'https://www.youtube.com/embed/ID'
   embed: '',
-  // Copertina opzionale
   poster: EasyPixPoster,
-
-  // Le fasi del lavoro, in ordine
   process: [
     {
       step: 'Brainstorming',
@@ -54,8 +48,6 @@ const project = {
 
   next: { label: 'Next project', title: 'Modelling', href: '/projects/modelling' },
 };
-// -------------------------------------------------------------------
-
 
 function Player() {
   if (project.embed) {

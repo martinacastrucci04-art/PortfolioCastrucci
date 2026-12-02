@@ -9,7 +9,6 @@ import Sketches from '../assets/PlantBuddy-Examples-web.jpg';
 import AppScreens from '../assets/PlantBuddy-AppPics-web.jpg';
 import { projectDetailStyles as styles } from './projectDetailStyles';
 
-// ---- MODIFICA QUI -------------------------------------------------
 const project = {
   title: 'Plant Buddy',
   eyebrow: 'INTERACTION DESIGN / PRODUCT & APP',
@@ -31,14 +30,12 @@ const project = {
     { label: 'University', value: 'University of Limerick' },
   ],
 
-  // Immagini in alto: con le colonne in proporzione restano alte uguali
   hero: [
     { src: PenSketch, caption: 'Concept sketch', ratio: 721 / 1229 },
     { src: PenDock, caption: 'Prototype in its dock', ratio: 1390 / 1511 },
     { src: PenDevice, caption: 'Cardboard device', ratio: 1335 / 1241 },
   ],
 
-  // Le fasi del lavoro, in ordine
   process: [
     {
       step: 'Brainstorming',
@@ -70,7 +67,6 @@ const project = {
 
   next: { label: 'Next project', title: 'Swordmaiden', href: '/projects/swordmaiden' },
 };
-// -------------------------------------------------------------------
 
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 
