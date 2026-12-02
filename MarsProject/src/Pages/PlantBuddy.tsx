@@ -1,12 +1,19 @@
-import '../App.css';
-
-import Header from '../Components/Header';
 import PenSketch from '../assets/PlantBuddy-Pen3-web.jpg';
 import PenDock from '../assets/PlantBuddy-Pen-web.jpg';
 import PenDevice from '../assets/PlantBuddy-Pen1-web.jpg';
 import Brainstorm from '../assets/PlantBuddy-Brainstorm-web.jpg';
 import Sketches from '../assets/PlantBuddy-Examples-web.jpg';
 import AppScreens from '../assets/PlantBuddy-AppPics-web.jpg';
+import PageLayout from '../Components/PageLayout';
+import {
+  DetailList,
+  ProcessList,
+  ProjectFigure,
+  ProjectHeading,
+  ProjectIntro,
+  ProjectNav,
+  ProjectSection,
+} from '../Components/ProjectDetail';
 import { projectDetailStyles as styles } from './projectDetailStyles';
 
 const project = {
@@ -68,148 +75,71 @@ const project = {
   next: { label: 'Next project', title: 'Swordmaiden', href: '/projects/swordmaiden' },
 };
 
-const pad = (n: number) => String(n + 1).padStart(2, '0');
-
 function PlantBuddy() {
   return (
-    <div className="site-page">
-      <style>{styles}</style>
+    <PageLayout styles={styles}>
+      <section className="videography-page">
+        <ProjectHeading eyebrow={project.eyebrow} title={project.title} />
 
-      <Header />
+        <div
+          className="project-hero-gallery"
+          style={{
+            gridTemplateColumns: project.hero
+              .map((image) => `${image.ratio}fr`)
+              .join(' '),
+          }}
+        >
+          {project.hero.map((image) => (
+            <ProjectFigure
+              key={image.caption}
+              src={image.src}
+              alt={image.caption}
+              caption={image.caption}
+            />
+          ))}
+        </div>
 
-      <main className="container">
-        <section className="videography-page">
-          <div className="videography-heading">
-            <span className="videography-label">{project.eyebrow}</span>
-            <h1>{project.title}</h1>
-          </div>
+        <DetailList items={project.meta} className="videography-meta" />
 
-          <div
-            className="project-hero-gallery"
-            style={{
-              gridTemplateColumns: project.hero
-                .map((image) => `${image.ratio}fr`)
-                .join(' '),
-            }}
-          >
-            {project.hero.map((image) => (
-              <figure key={image.caption} className="project-figure">
-                <div className="project-figure-frame">
-                  <img src={image.src} alt={image.caption} />
-                </div>
-                <figcaption>{image.caption}</figcaption>
-              </figure>
+        <ProjectIntro
+          quote={project.quote}
+          description={project.description}
+          details={project.details}
+        />
+
+        <ProjectSection
+          label="PROCESS / 01"
+          title="From a problem to a prototype"
+        >
+          <ProcessList steps={project.process} />
+        </ProjectSection>
+
+        <ProjectSection label="EXPLORATION / 02" title="Ideas and sketches">
+          <div className="project-gallery">
+            {project.exploration.map((image) => (
+              <ProjectFigure
+                key={image.caption}
+                src={image.src}
+                alt={image.caption}
+                caption={image.caption}
+                lazy
+              />
             ))}
           </div>
+        </ProjectSection>
 
-          <dl className="videography-meta">
-            {project.meta.map((item) => (
-              <div key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
+        <ProjectSection label="APP / 03" title="The companion app">
+          <ProjectFigure
+            src={project.app.src}
+            alt={project.app.caption}
+            caption={project.app.caption}
+            lazy
+          />
+        </ProjectSection>
 
-          <div className="videography-intro">
-            <p className="videography-quote">{project.quote}</p>
-
-            <div className="videography-about">
-              <span className="videography-label">ABOUT THE PROJECT</span>
-
-              {project.description.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-
-              <dl className="videography-credits">
-                {project.details.map((item) => (
-                  <div key={item.label}>
-                    <dt>{item.label}</dt>
-                    <dd>{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-
-          <section className="videography-section">
-            <div className="videography-section-head">
-              <div>
-                <span className="videography-label">PROCESS / 01</span>
-                <h2>From a problem to a prototype</h2>
-              </div>
-            </div>
-
-            <ol className="videography-process">
-              {project.process.map((item, i) => (
-                <li key={item.step}>
-                  <span className="videography-process-number">{pad(i)}</span>
-                  <h3>{item.step}</h3>
-                  <p>{item.text}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section className="videography-section">
-            <div className="videography-section-head">
-              <div>
-                <span className="videography-label">EXPLORATION / 02</span>
-                <h2>Ideas and sketches</h2>
-              </div>
-            </div>
-
-            <div className="project-gallery">
-              {project.exploration.map((image) => (
-                <figure key={image.caption} className="project-figure">
-                  <div className="project-figure-frame">
-                    <img src={image.src} alt={image.caption} loading="lazy" />
-                  </div>
-                  <figcaption>{image.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-
-          <section className="videography-section">
-            <div className="videography-section-head">
-              <div>
-                <span className="videography-label">APP / 03</span>
-                <h2>The companion app</h2>
-              </div>
-            </div>
-
-            <figure className="project-figure">
-              <div className="project-figure-frame">
-                <img src={project.app.src} alt={project.app.caption} loading="lazy" />
-              </div>
-              <figcaption>{project.app.caption}</figcaption>
-            </figure>
-          </section>
-
-          <nav className="videography-nav">
-            <a href="/projects">
-              <span className="videography-nav-label">← Back</span>
-              <span className="videography-nav-title">Projects</span>
-            </a>
-
-            <a href={project.next.href}>
-              <span className="videography-nav-label">
-                {project.next.label} →
-              </span>
-              <span className="videography-nav-title">
-                {project.next.title}
-              </span>
-            </a>
-          </nav>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <p>© {new Date().getFullYear()} Martina Castrucci</p>
-        <p>Interaction &amp; Experience Design</p>
-      </footer>
-    </div>
+        <ProjectNav next={project.next} />
+      </section>
+    </PageLayout>
   );
 }
 

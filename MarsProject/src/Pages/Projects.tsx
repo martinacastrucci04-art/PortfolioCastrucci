@@ -1,9 +1,7 @@
-import '../App.css';
-
-import Header from '../Components/Header';
 import EasyPixCover from '../assets/EASYPIXpic.png';
-import SwordMaidenCover from '../assets/SwordMaidenPic.png';
 import PlantBuddyCover from '../assets/PenPoster.png';
+import SwordMaidenCover from '../assets/SwordMaidenPic.png';
+import PageLayout from '../Components/PageLayout';
 
 type Project = {
   number: string;
@@ -38,65 +36,50 @@ const projects: Project[] = [
 
 function Projects() {
   return (
-    <div className="site-page">
-      <Header />
+    <PageLayout>
+      <section className="projects-page">
+        <div className="projects-heading">
+          <span className="projects-eyebrow">SELECT A CATEGORY</span>
 
-      <main className="container">
-        <section className="projects-page">
-          <div className="projects-heading">
-            <span className="projects-eyebrow">
-              SELECT A CATEGORY
-            </span>
+          <h1>Projects</h1>
 
-            <h1>Projects</h1>
+          <p>
+            Explore my work across videography, character design and 3D
+            modelling.
+          </p>
+        </div>
 
-            <p>
-              Explore my work across videography, character design and
-              3D modelling.
-            </p>
-          </div>
+        <div className="projects-categories">
+          {projects.map((project) => (
+            <a
+              key={project.number}
+              href={project.href}
+              className={
+                project.cover
+                  ? 'project-category project-category--cover'
+                  : 'project-category'
+              }
+            >
+              {project.cover && (
+                <img
+                  className="project-category-cover"
+                  src={project.cover}
+                  alt=""
+                />
+              )}
 
-          <div className="projects-categories">
-            {projects.map((project) => (
-              <a
-                key={project.number}
-                href={project.href}
-                className={
-                  project.cover
-                    ? 'project-category project-category--cover'
-                    : 'project-category'
-                }
-              >
-                {project.cover && (
-                  <img
-                    className="project-category-cover"
-                    src={project.cover}
-                    alt=""
-                  />
-                )}
+              <span className="project-category-number">{project.number}</span>
 
-                <span className="project-category-number">
-                  {project.number}
-                </span>
+              <div className="project-category-content">
+                <h2>{project.title}</h2>
+              </div>
 
-                <div className="project-category-content">
-                  <h2>{project.title}</h2>
-                </div>
-
-                <span className="project-category-arrow">
-                  ↗
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <p>© {new Date().getFullYear()} Martina Castrucci</p>
-        <p>Interaction &amp; Experience Design</p>
-      </footer>
-    </div>
+              <span className="project-category-arrow">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </PageLayout>
   );
 }
 

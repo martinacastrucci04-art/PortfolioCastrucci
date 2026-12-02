@@ -1,7 +1,13 @@
-import '../App.css';
-
-import Header from '../Components/Header';
 import EasyPixPoster from '../assets/EASYPIXpic.png';
+import PageLayout from '../Components/PageLayout';
+import {
+  DetailList,
+  ProcessList,
+  ProjectHeading,
+  ProjectIntro,
+  ProjectNav,
+  ProjectSection,
+} from '../Components/ProjectDetail';
 import { projectDetailStyles as styles } from './projectDetailStyles';
 
 const project = {
@@ -18,11 +24,11 @@ const project = {
     { label: 'Tools', value: 'CapCut' },
     { label: 'Length', value: '2:00' },
   ],
-  credits: [
-    { role: 'Director', name: "Eva O'Connor" },
-    { role: 'Filmmaker', name: 'Abigail Elliott' },
-    { role: 'Actress', name: 'Lea Moeller' },
-    { role: 'Storyboard', name: 'Sayonil Daspoddar' },
+  details: [
+    { label: 'Director', value: "Eva O'Connor" },
+    { label: 'Filmmaker', value: 'Abigail Elliott' },
+    { label: 'Actress', value: 'Lea Moeller' },
+    { label: 'Storyboard', value: 'Sayonil Daspoddar' },
   ],
   video: '/videos/EasyPixAdv.mp4',
   embed: '',
@@ -83,98 +89,34 @@ function Player() {
   );
 }
 
-const pad = (n: number) => String(n + 1).padStart(2, '0');
-
 function Videography() {
   return (
-    <div className="site-page">
-      <style>{styles}</style>
+    <PageLayout styles={styles}>
+      <section className="videography-page">
+        <ProjectHeading
+          eyebrow="VIDEOGRAPHY / COMMERCIAL"
+          title={project.title}
+        />
 
-      <Header />
+        <div className="videography-player">
+          <Player />
+        </div>
 
-      <main className="container">
-        <section className="videography-page">
-          <div className="videography-heading">
-            <span className="videography-label">VIDEOGRAPHY / COMMERCIAL</span>
-            <h1>{project.title}</h1>
-          </div>
+        <DetailList items={project.meta} className="videography-meta" />
 
-          <div className="videography-player">
-            <Player />
-          </div>
+        <ProjectIntro
+          quote={project.quote}
+          description={project.description}
+          details={project.details}
+        />
 
-          <dl className="videography-meta">
-            {project.meta.map((item) => (
-              <div key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
+        <ProjectSection label="PROCESS / 01" title="How it came together">
+          <ProcessList steps={project.process} />
+        </ProjectSection>
 
-          <div className="videography-intro">
-            <p className="videography-quote">{project.quote}</p>
-
-            <div className="videography-about">
-              <span className="videography-label">ABOUT THE PROJECT</span>
-
-              {project.description.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-
-              <dl className="videography-credits">
-                {project.credits.map((credit) => (
-                  <div key={credit.role}>
-                    <dt>{credit.role}</dt>
-                    <dd>{credit.name}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-
-          <section className="videography-section">
-            <div className="videography-section-head">
-              <div>
-                <span className="videography-label">PROCESS / 01</span>
-                <h2>How it came together</h2>
-              </div>
-            </div>
-
-            <ol className="videography-process">
-              {project.process.map((item, i) => (
-                <li key={item.step}>
-                  <span className="videography-process-number">{pad(i)}</span>
-                  <h3>{item.step}</h3>
-                  <p>{item.text}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <nav className="videography-nav">
-            <a href="/projects">
-              <span className="videography-nav-label">← Back</span>
-              <span className="videography-nav-title">Projects</span>
-            </a>
-
-            <a href={project.next.href}>
-              <span className="videography-nav-label">
-                {project.next.label} →
-              </span>
-              <span className="videography-nav-title">
-                {project.next.title}
-              </span>
-            </a>
-          </nav>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <p>© {new Date().getFullYear()} Martina Castrucci</p>
-        <p>Interaction &amp; Experience Design</p>
-      </footer>
-    </div>
+        <ProjectNav next={project.next} />
+      </section>
+    </PageLayout>
   );
 }
 
