@@ -16,7 +16,6 @@ The same code is also published on Vercel: https://portfolio-castrucci.vercel.ap
 | `/projects/Videography` | Film camera commercial with video player, credits and process |
 | `/projects/plant-buddy` | Plant Buddy product and app concept, with image galleries |
 | `/projects/swordmaiden` | Swordmaiden 3D character, with process |
-| `/projects/modelling` | 3D modelling index (project pages still to come) |
 
 ## Built with
 

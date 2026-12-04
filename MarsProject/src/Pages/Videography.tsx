@@ -53,7 +53,11 @@ const project = {
     },
   ],
 
-  next: { label: 'Next project', title: 'Modelling', href: '/projects/modelling' },
+  next: {
+    label: 'Next project',
+    title: 'Plant Buddy',
+    href: '/projects/plant-buddy',
+  },
 };
 
 function Player() {
