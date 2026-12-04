@@ -8,7 +8,7 @@ type Project = {
   number: string;
   title: string;
   href: string;
-  cover?: string;
+  cover: string;
 };
 
 const projects: Project[] = [
@@ -24,15 +24,12 @@ const projects: Project[] = [
     href: '/projects/plant-buddy',
     cover: PlantBuddyCover,
   },
-  { number: '03', title: 'Project 03', href: '#' },
-  { number: '04', title: 'Project 04', href: '#' },
   {
-    number: '05',
+    number: '03',
     title: 'Swordmaiden',
     href: '/projects/swordmaiden',
     cover: SwordMaidenCover,
   },
-  { number: '06', title: 'Project 06', href: '#' },
 ];
 
 function Projects() {
@@ -45,8 +42,8 @@ function Projects() {
           <h1>Projects</h1>
 
           <p>
-            Explore my work across videography, character design and 3D
-            modelling.
+            Explore my work across videography, interaction design and
+            character design.
           </p>
         </div>
 
@@ -55,19 +52,13 @@ function Projects() {
             <a
               key={project.number}
               href={withBase(project.href)}
-              className={
-                project.cover
-                  ? 'project-category project-category--cover'
-                  : 'project-category'
-              }
+              className="project-category project-category--cover"
             >
-              {project.cover && (
-                <img
-                  className="project-category-cover"
-                  src={project.cover}
-                  alt=""
-                />
-              )}
+              <img
+                className="project-category-cover"
+                src={project.cover}
+                alt=""
+              />
 
               <span className="project-category-number">{project.number}</span>
 
