@@ -1,4 +1,5 @@
 {
+  "//devDependencies": "Prettier is the only package here, it formats the code in the whole repository",
   "devDependencies": {
     "prettier": "3.9.6"
   }

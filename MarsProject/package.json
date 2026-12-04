@@ -1,18 +1,23 @@
 {
+  "//name": "Name of the project, private means it is never published to npm",
   "name": "marsproject",
   "private": true,
   "version": "0.0.0",
+  "//type": "Module means the code uses import and export",
   "type": "module",
+  "//scripts": "Commands: dev starts the site on my computer, build checks the types and builds the site, lint runs ESLint, preview shows the built site",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
+  "//dependencies": "Needed when the site runs: React and React DOM",
   "dependencies": {
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
+  "//devDependencies": "Only needed to build and check the code: ESLint and its plugins, the TypeScript types, TypeScript and Vite",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.13.3",

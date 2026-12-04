@@ -1,9 +1,11 @@
+// Cover images, the page frame and the link helper
 import EasyPixCover from '../assets/EASYPIXpic.png';
 import PlantBuddyCover from '../assets/PenPoster.png';
 import SwordMaidenCover from '../assets/SwordMaidenPic.png';
 import PageLayout from '../Components/PageLayout';
 import { withBase } from '../paths';
 
+// Shape of one project tile
 type Project = {
   number: string;
   title: string;
@@ -11,6 +13,7 @@ type Project = {
   cover: string;
 };
 
+// The three finished projects, the order here is the order on the page
 const projects: Project[] = [
   {
     number: '01',
@@ -32,6 +35,7 @@ const projects: Project[] = [
   },
 ];
 
+// Projects page: one tile for each project
 function Projects() {
   return (
     <PageLayout>
@@ -47,6 +51,7 @@ function Projects() {
           </p>
         </div>
 
+        {/* One tile for each project in the list above */}
         <div className="projects-categories">
           {projects.map((project) => (
             <a
@@ -54,6 +59,7 @@ function Projects() {
               href={withBase(project.href)}
               className="project-category project-category--cover"
             >
+              {/* The cover has no alt text because the title next to it already says what it is */}
               <img
                 className="project-category-cover"
                 src={project.cover}

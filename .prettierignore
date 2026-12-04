@@ -1,3 +1,4 @@
 # Ignore artifacts:
+# Build output
 build
 coverage

@@ -1,5 +1,7 @@
+/* Fonts: Cormorant Garamond for the titles and Montserrat for the text */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
 
+/* Colours used across the site, change them here */
 :root {
   --background: #171717;
   --background-soft: #1e1e1d;
@@ -11,14 +13,17 @@
   --line: #393735;
 }
 
+/* Padding and border count inside the width of every element */
 * {
   box-sizing: border-box;
 }
 
+/* Smooth scroll when a link jumps to a section, like Contact */
 html {
   scroll-behavior: smooth;
 }
 
+/* Dark background and the main font */
 body {
   margin: 0;
   background: var(--background);
@@ -26,15 +31,18 @@ body {
   font-family: 'Montserrat', sans-serif;
 }
 
+/* Links use the colour of their text */
 a {
   color: inherit;
 }
 
+/* Outline on links when they are selected with the keyboard */
 a:focus-visible {
   outline: 2px solid var(--burgundy-light);
   outline-offset: 4px;
 }
 
+/* The app fills the whole screen height */
 #root {
   width: 100%;
   min-height: 100vh;
@@ -42,10 +50,12 @@ a:focus-visible {
   margin: 0;
 }
 
+/* Page content, full width */
 .container {
   width: 100%;
 }
 
+/* Header, content and footer stacked, so the footer stays at the bottom */
 .site-page {
   min-height: 100vh;
   min-height: 100dvh;
@@ -53,10 +63,12 @@ a:focus-visible {
   flex-direction: column;
 }
 
+/* The content grows and pushes the footer down */
 .site-page .container {
   flex: 1;
 }
 
+/* Small labels above the titles */
 .contact-eyebrow,
 .about-page-eyebrow,
 .projects-eyebrow {
@@ -69,6 +81,7 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
+/* Big titles in the serif font */
 .hero-text h1,
 .contact-heading h2,
 .about-page-text h1,
@@ -80,11 +93,13 @@ a:focus-visible {
   letter-spacing: -0.03em;
 }
 
+/* Top bar */
 .header {
   width: 100%;
   background: var(--background);
 }
 
+/* Menu bar, my name on the left and the links on the right */
 .navbar {
   height: 105px;
   padding: 0 46px;
@@ -94,6 +109,7 @@ a:focus-visible {
   border-bottom: 5px solid var(--line);
 }
 
+/* My name in the menu */
 .navbar-name {
   color: var(--text);
   font-family: 'Cormorant Garamond', serif;
@@ -104,6 +120,7 @@ a:focus-visible {
   transition: color 0.2s ease;
 }
 
+/* Menu links in a row */
 .nav-links {
   display: flex;
   align-items: center;
@@ -113,6 +130,7 @@ a:focus-visible {
   list-style: none;
 }
 
+/* Style of each menu link */
 .nav-links a {
   color: var(--text-muted);
   font-size: 14px;
@@ -122,6 +140,7 @@ a:focus-visible {
   transition: color 0.2s ease;
 }
 
+/* Hero section on Home */
 .hero {
   width: 100%;
   max-width: 1500px;
@@ -133,6 +152,7 @@ a:focus-visible {
   align-items: center;
 }
 
+/* Text on the left and picture on the right */
 .hero-content {
   width: 100%;
   display: grid;
@@ -141,15 +161,18 @@ a:focus-visible {
   gap: 100px;
 }
 
+/* Column with my name, role and button */
 .hero-text {
   max-width: 720px;
 }
 
+/* My name in the hero */
 .hero-text h1 {
   font-size: clamp(85px, 11vw, 165px);
   line-height: 0.78;
 }
 
+/* Role under my name */
 .hero-role {
   margin: 40px 0 0;
   color: var(--burgundy-light);
@@ -159,6 +182,7 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
+/* Short description under the role */
 .hero-description {
   max-width: 560px;
   margin: 25px 0 0;
@@ -168,6 +192,7 @@ a:focus-visible {
   line-height: 1.8;
 }
 
+/* Button with an arrow, the CV download uses it too */
 .hero-button {
   width: fit-content;
   margin-top: 40px;
@@ -190,11 +215,13 @@ a:focus-visible {
     box-shadow 0.3s ease;
 }
 
+/* Outline when the button is selected with the keyboard */
 .hero-button:focus-visible {
   outline: 2px solid var(--burgundy-light);
   outline-offset: 4px;
 }
 
+/* Arrow inside the button */
 .hero-button span {
   width: 40px;
   height: 40px;
@@ -208,11 +235,13 @@ a:focus-visible {
   transition: transform 0.3s ease;
 }
 
+/* Picture column, pushed to the right */
 .hero-image {
   display: flex;
   justify-content: flex-end;
 }
 
+/* Round frame around the picture */
 .hero-image-frame {
   position: relative;
   width: min(100%, 480px);
@@ -222,6 +251,7 @@ a:focus-visible {
   border-radius: 50%;
 }
 
+/* Thin circle inside the frame */
 .hero-image-frame::before {
   content: '';
   position: absolute;
@@ -231,6 +261,7 @@ a:focus-visible {
   pointer-events: none;
 }
 
+/* Picture fills the frame in black and white */
 .hero-image-frame img {
   width: 100%;
   height: 100%;
@@ -240,6 +271,7 @@ a:focus-visible {
   filter: grayscale(100%);
 }
 
+/* Contact section on Home, title on the left and links on the right */
 .contact-section {
   width: 100%;
   max-width: 1500px;
@@ -251,15 +283,18 @@ a:focus-visible {
   border-top: 1px solid var(--line);
 }
 
+/* Title and text of the contact section */
 .contact-heading {
   max-width: 500px;
 }
 
+/* Contact title */
 .contact-heading h2 {
   font-size: clamp(65px, 7vw, 105px);
   line-height: 0.82;
 }
 
+/* Text under the contact title */
 .contact-heading p {
   max-width: 430px;
   margin: 35px 0 0;
@@ -269,12 +304,14 @@ a:focus-visible {
   line-height: 1.9;
 }
 
+/* List of contact links */
 .contact-links {
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--line);
 }
 
+/* One contact link: number, label and arrow in a row */
 .contact-link {
   position: relative;
   min-height: 110px;
@@ -291,6 +328,7 @@ a:focus-visible {
     color 0.3s ease;
 }
 
+/* Small number on the left */
 .contact-number {
   color: var(--text-muted);
   font-size: 10px;
@@ -298,12 +336,14 @@ a:focus-visible {
   letter-spacing: 2px;
 }
 
+/* Label and value of the link */
 .contact-link-content {
   display: flex;
   flex-direction: column;
   gap: 7px;
 }
 
+/* Name of the contact, like Email */
 .contact-label {
   color: var(--burgundy-light);
   font-size: 10px;
@@ -312,6 +352,7 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
+/* Email address or name next to the label */
 .contact-value {
   color: var(--text);
   font-family: 'Cormorant Garamond', serif;
@@ -320,6 +361,7 @@ a:focus-visible {
   transition: color 0.3s ease;
 }
 
+/* Arrow on the right */
 .contact-arrow {
   color: var(--text-muted);
   font-size: 22px;
@@ -328,6 +370,7 @@ a:focus-visible {
     color 0.3s ease;
 }
 
+/* About page */
 .about-page {
   width: 100%;
   max-width: 1500px;
@@ -337,6 +380,7 @@ a:focus-visible {
   padding: 80px 46px 100px;
 }
 
+/* Picture on the left and text on the right */
 .about-page-content {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -344,12 +388,14 @@ a:focus-visible {
   gap: 100px;
 }
 
+/* Picture column */
 .about-page-image {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
+/* Round frame around the headshot */
 .about-page-image-frame {
   position: relative;
   width: min(100%, 460px);
@@ -359,6 +405,7 @@ a:focus-visible {
   border-radius: 50%;
 }
 
+/* Thin circle inside the frame */
 .about-page-image-frame::before {
   content: '';
   position: absolute;
@@ -368,6 +415,7 @@ a:focus-visible {
   pointer-events: none;
 }
 
+/* Headshot fills the frame */
 .about-page-image-frame img {
   width: 100%;
   height: auto;
@@ -378,6 +426,7 @@ a:focus-visible {
   filter: grayscale(100%);
 }
 
+/* Small label under the headshot */
 .about-page-image-label {
   margin-top: 20px;
   color: var(--text-muted);
@@ -386,15 +435,18 @@ a:focus-visible {
   letter-spacing: 3px;
 }
 
+/* Text column */
 .about-page-text {
   max-width: 650px;
 }
 
+/* About title */
 .about-page-text h1 {
   font-size: clamp(80px, 9vw, 135px);
   line-height: 0.78;
 }
 
+/* Short burgundy line under the title */
 .about-page-line {
   width: 70px;
   height: 1px;
@@ -402,6 +454,7 @@ a:focus-visible {
   background: var(--burgundy);
 }
 
+/* Paragraphs of the text */
 .about-page-text p {
   max-width: 600px;
   margin: 0 0 22px;
@@ -411,29 +464,34 @@ a:focus-visible {
   line-height: 1.9;
 }
 
+/* First paragraph is bigger */
 .about-page-text .about-page-intro {
   color: var(--text);
   font-size: 17px;
   line-height: 1.8;
 }
 
+/* Spacing of the CV button */
 .about-page-cv {
   margin-top: 18px;
   text-decoration: none;
 }
 
+/* Skills section at the bottom */
 .about-page-skills {
   margin-top: 110px;
   padding-top: 30px;
   border-top: 1px solid var(--line);
 }
 
+/* Skills in a row */
 .about-page-skills-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 25px;
 }
 
+/* Style of each skill tag */
 .about-page-skills-list span {
   color: var(--text);
   font-family: 'Cormorant Garamond', serif;
@@ -441,6 +499,7 @@ a:focus-visible {
   font-weight: 500;
 }
 
+/* Projects page */
 .projects-page {
   width: 100%;
   max-width: 1500px;
@@ -453,16 +512,19 @@ a:focus-visible {
   justify-content: center;
 }
 
+/* Title and text at the top */
 .projects-heading {
   max-width: 800px;
   margin-bottom: 70px;
 }
 
+/* Projects title */
 .projects-heading h1 {
   font-size: clamp(80px, 9vw, 135px);
   line-height: 0.8;
 }
 
+/* Text under the title */
 .projects-heading p {
   max-width: 600px;
   margin: 35px 0 0;
@@ -472,6 +534,7 @@ a:focus-visible {
   line-height: 1.8;
 }
 
+/* Grid with one tile for each project */
 .projects-categories {
   width: 100%;
   display: grid;
@@ -479,6 +542,7 @@ a:focus-visible {
   gap: 28px;
 }
 
+/* One project tile */
 .project-category {
   position: relative;
   min-height: 280px;
@@ -498,6 +562,7 @@ a:focus-visible {
     background 0.35s ease;
 }
 
+/* Burgundy circle in the corner, it shows on hover */
 .project-category::before {
   content: '';
   position: absolute;
@@ -514,6 +579,7 @@ a:focus-visible {
     transform 0.5s ease;
 }
 
+/* Number of the project */
 .project-category-number {
   position: relative;
   z-index: 1;
@@ -523,11 +589,13 @@ a:focus-visible {
   letter-spacing: 2px;
 }
 
+/* Title area at the bottom of the tile */
 .project-category-content {
   position: relative;
   z-index: 1;
 }
 
+/* Project title */
 .project-category h2 {
   margin: 0;
   color: var(--text);
@@ -540,6 +608,7 @@ a:focus-visible {
     transform 0.3s ease;
 }
 
+/* Arrow in the top right corner */
 .project-category-arrow {
   position: absolute;
   top: 28px;
@@ -551,6 +620,7 @@ a:focus-visible {
     transform 0.3s ease;
 }
 
+/* Cover image, black and white until hover */
 .project-category-cover {
   position: absolute;
   inset: 0;
@@ -563,6 +633,7 @@ a:focus-visible {
     filter 0.6s ease;
 }
 
+/* Dark gradient on the cover so the text can be read */
 .project-category--cover::after {
   content: '';
   position: absolute;
@@ -576,21 +647,25 @@ a:focus-visible {
   pointer-events: none;
 }
 
+/* Keeps the burgundy circle above the cover */
 .project-category--cover::before {
   z-index: 1;
 }
 
+/* Number, title and arrow stay above the cover and the gradient */
 .project-category--cover .project-category-number,
 .project-category--cover .project-category-content,
 .project-category--cover .project-category-arrow {
   z-index: 2;
 }
 
+/* Number and arrow are a bit muted on the cover */
 .project-category--cover .project-category-number,
 .project-category--cover .project-category-arrow {
   color: rgba(255, 255, 255, 0.75);
 }
 
+/* Bottom bar */
 .footer {
   width: 100%;
   padding: 25px 46px;
@@ -602,6 +677,7 @@ a:focus-visible {
   background: var(--background);
 }
 
+/* Footer text */
 .footer p {
   margin: 0;
   color: var(--text-muted);
@@ -611,6 +687,7 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
+/* Hover effects, only for devices with a mouse so touch screens do not get stuck hovers */
 @media (hover: hover) {
   .navbar-name:hover {
     color: var(--burgundy);
@@ -676,6 +753,7 @@ a:focus-visible {
   }
 }
 
+/* Turns off movement for visitors who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -689,6 +767,7 @@ a:focus-visible {
   }
 }
 
+/* Tablets and small laptops: less spacing and fewer columns */
 @media (max-width: 900px) {
   .navbar {
     padding: 0 30px;
@@ -759,6 +838,7 @@ a:focus-visible {
   }
 }
 
+/* Phones: one column and smaller text */
 @media (max-width: 600px) {
   .navbar {
     min-height: 90px;

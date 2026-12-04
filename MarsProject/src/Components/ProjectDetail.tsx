@@ -2,12 +2,15 @@ import type { ReactNode } from 'react';
 
 import { withBase } from '../paths';
 
+// Types for the data that each project page gives to these components
 export type Detail = { label: string; value: string };
 export type ProcessStep = { step: string; text: string };
 export type NextProject = { label: string; title: string; href: string };
 
+// Turns 0, 1, 2 into 01, 02, 03 for the process steps
 const formatStepNumber = (index: number) => String(index + 1).padStart(2, '0');
 
+// Small label and big title at the top of a project page
 export function ProjectHeading({
   eyebrow,
   title,
@@ -23,6 +26,7 @@ export function ProjectHeading({
   );
 }
 
+// List of labels and values, used for the facts strip and the credits
 export function DetailList({
   items,
   className,
@@ -42,6 +46,7 @@ export function DetailList({
   );
 }
 
+// Quote, description and credits of the project
 export function ProjectIntro({
   quote,
   description,
@@ -53,21 +58,25 @@ export function ProjectIntro({
 }) {
   return (
     <div className="videography-intro">
+      {/* The quote is optional */}
       {quote && <p className="videography-quote">{quote}</p>}
 
       <div className="videography-about">
         <span className="videography-label">ABOUT THE PROJECT</span>
 
+        {/* One paragraph for each item of the description */}
         {description.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
 
+        {/* Credits */}
         <DetailList items={details} className="videography-credits" />
       </div>
     </div>
   );
 }
 
+// Section with a label, a title and any content inside
 export function ProjectSection({
   label,
   title,
@@ -91,6 +100,7 @@ export function ProjectSection({
   );
 }
 
+// Numbered steps that show how the project was made
 export function ProcessList({ steps }: { steps: ProcessStep[] }) {
   return (
     <ol className="videography-process">
@@ -107,6 +117,7 @@ export function ProcessList({ steps }: { steps: ProcessStep[] }) {
   );
 }
 
+// Image with a caption, lazy loading is for images further down the page
 export function ProjectFigure({
   src,
   alt,
@@ -128,6 +139,7 @@ export function ProjectFigure({
   );
 }
 
+// Links at the bottom: back to Projects and on to the next project
 export function ProjectNav({ next }: { next: NextProject }) {
   return (
     <nav className="videography-nav">

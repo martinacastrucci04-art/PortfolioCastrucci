@@ -1,4 +1,7 @@
+# Files Vercel should not upload: packages and the built site, Vercel makes them again
 node_modules
 dist
+# Private settings
 .env*
+# Folder info files made by macOS
 .DS_Store

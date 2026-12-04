@@ -1,5 +1,7 @@
+// Poster shown before the video starts
 import EasyPixPoster from '../assets/EASYPIXpic.png';
 import PageLayout from '../Components/PageLayout';
+// Shared parts used by all the project pages
 import {
   DetailList,
   ProcessList,
@@ -9,8 +11,10 @@ import {
   ProjectSection,
 } from '../Components/ProjectDetail';
 import { withBase } from '../paths';
+// Styles shared by the project pages
 import { projectDetailStyles as styles } from './projectDetailStyles';
 
+// All the text and media of this page, to change the page edit here
 const project = {
   title: 'Film Camera Ad',
   quote: 'Capturing the feeling of looking back at memories.',
@@ -31,9 +35,13 @@ const project = {
     { label: 'Actress', value: 'Lea Moeller' },
     { label: 'Storyboard', value: 'Sayonil Daspoddar' },
   ],
+  // Video file in public/videos
   video: withBase('/videos/EasyPixAdv.mp4'),
+  // Optional YouTube or Vimeo embed link, it is used instead of the video file
   embed: '',
+  // Image shown before the video starts
   poster: EasyPixPoster,
+  // The steps of the work, in order
   process: [
     {
       step: 'Brainstorming',
@@ -53,6 +61,7 @@ const project = {
     },
   ],
 
+  // Link to the next project
   next: {
     label: 'Next project',
     title: 'Plant Buddy',
@@ -60,6 +69,7 @@ const project = {
   },
 };
 
+// Shows the embed if there is one, then the video file, and a Video coming soon box if there is neither
 function Player() {
   if (project.embed) {
     return (
@@ -94,6 +104,7 @@ function Player() {
   );
 }
 
+// Commercial page: video, facts, description and process
 function Videography() {
   return (
     <PageLayout styles={styles}>
@@ -103,22 +114,27 @@ function Videography() {
           title={project.title}
         />
 
+        {/* Video player */}
         <div className="videography-player">
           <Player />
         </div>
 
+        {/* Strip with the main facts */}
         <DetailList items={project.meta} className="videography-meta" />
 
+        {/* Quote, description and credits */}
         <ProjectIntro
           quote={project.quote}
           description={project.description}
           details={project.details}
         />
 
+        {/* Process steps */}
         <ProjectSection label="PROCESS / 01" title="How it came together">
           <ProcessList steps={project.process} />
         </ProjectSection>
 
+        {/* Back and next links */}
         <ProjectNav next={project.next} />
       </section>
     </PageLayout>

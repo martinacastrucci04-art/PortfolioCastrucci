@@ -1,4 +1,5 @@
 {
+  // No files here, the two configs below do the checking: app for the site code and node for the Vite config
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },

@@ -1,5 +1,7 @@
+# Builds the site and publishes it on GitHub Pages every time I push to main
 name: Build and deploy to GitHub Pages
 
+# When it runs: on a push to main, on a pull request (check only) and by hand from the Actions tab
 on:
   push:
     branches: [main]
@@ -7,24 +9,31 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Read only by default, the deploy job asks for more below
 permissions:
   contents: read
 
+# Used by Vite to build the links
 env:
   # The site is served from https://<user>.github.io/<repository-name>/
   BASE_PATH: /${{ github.event.repository.name }}/
 
+# Two jobs: build checks and builds the site, deploy publishes it
 jobs:
+  # Lint, type check, build and pack the site
   build:
     name: Lint and build
     runs-on: ubuntu-latest
     defaults:
       run:
+        # The site code is in the MarsProject folder
         working-directory: MarsProject
     steps:
+      # Gets the code
       - name: Check out the repository
         uses: actions/checkout@v7
 
+      # Node 22, with the npm downloads kept for the next runs
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
@@ -32,48 +41,57 @@ jobs:
           cache: npm
           cache-dependency-path: MarsProject/package-lock.json
 
+      # Installs the exact versions from package-lock.json
       - name: Install dependencies
         run: npm ci
 
+      # Stops here if ESLint finds a problem
       - name: Lint
         run: npm run lint
 
+      # Stops here if there is a type error or the build fails
       - name: Type-check and build
         run: npm run build
 
-      # GitHub Pages has no server-side routing: a direct visit to /about would
-      # return a 404 page. Serving the app as 404.html lets it render the right
-      # page from the URL instead.
+      # GitHub Pages has no server routing, so a direct visit to /about would show a 404 page
+      # Copying the app to 404.html lets it open the right page from the address
       - name: Add the 404 fallback page
         run: cp dist/index.html dist/404.html
 
+      # Makes sure the files exist and the base path is in the page
       - name: Check the build output
         run: |
           test -f dist/index.html
           test -f dist/404.html
           grep -q "$BASE_PATH" dist/index.html
 
+      # Packs the dist folder, skipped on pull requests
       - name: Upload the site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: MarsProject/dist
 
+  # Publishes the packed site, only after build passed and never on pull requests
   deploy:
     name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      # Only this job can write to Pages
       pages: write
       id-token: write
     concurrency:
+      # Only one deploy runs at a time, an older run cannot overwrite a newer one
       group: pages
       cancel-in-progress: false
     environment:
+      # Shows the live address on the run page
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Publishes the packed site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5

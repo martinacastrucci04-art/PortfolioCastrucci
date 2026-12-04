@@ -1,23 +1,38 @@
 {
   "compilerOptions": {
+    // Where TypeScript keeps its cache so the next check is faster
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    // Modern JavaScript
     "target": "es2023",
+    // Types for modern JavaScript, no browser types here because this runs in Node
     "lib": ["ES2023"],
+    // Types for Node, like process.env
     "types": ["node"],
+    // Does not check the types inside node_modules
     "skipLibCheck": true,
 
     /* Bundler mode */
+    // Node style import and export
     "module": "nodenext",
+    // Allows imports that end in .ts
     "allowImportingTsExtensions": true,
+    // Type imports must say type, so they are removed from the final code
     "verbatimModuleSyntax": true,
+    // Every file counts as its own module
     "moduleDetection": "force",
+    // TypeScript only checks the code
     "noEmit": true,
 
     /* Linting */
+    // Error for variables that are never used
     "noUnusedLocals": true,
+    // Error for function parameters that are never used
     "noUnusedParameters": true,
+    // Only TypeScript that can be removed without changing the code
     "erasableSyntaxOnly": true,
+    // Error when a switch case runs into the next one by mistake
     "noFallthroughCasesInSwitch": true
   },
+  // Only checks the Vite config file
   "include": ["vite.config.ts"]
 }

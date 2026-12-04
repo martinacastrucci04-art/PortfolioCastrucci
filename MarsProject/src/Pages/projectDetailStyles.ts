@@ -1,4 +1,6 @@
+// Styles shared by the project pages, PageLayout adds them to the page in a style tag
 export const projectDetailStyles = `
+/* Whole project page, the videography name is left from the first project page I made */
 .videography-page {
   width: 100%;
   max-width: 1500px;
@@ -8,6 +10,7 @@ export const projectDetailStyles = `
   padding: 100px 46px 120px;
 }
 
+/* Small label above the titles */
 .videography-label {
   display: block;
   margin-bottom: 22px;
@@ -20,10 +23,12 @@ export const projectDetailStyles = `
 
 /* ---------- Heading ---------- */
 
+/* Label and title at the top */
 .videography-heading {
   margin-bottom: 60px;
 }
 
+/* Big project title */
 .videography-heading h1 {
   margin: 0;
   color: var(--text);
@@ -36,6 +41,7 @@ export const projectDetailStyles = `
 
 /* ---------- Player ---------- */
 
+/* 16:9 box for the video */
 .videography-player {
   position: relative;
   width: 100%;
@@ -46,6 +52,7 @@ export const projectDetailStyles = `
   background: #000;
 }
 
+/* Video or embed fills the box */
 .videography-player video,
 .videography-player iframe {
   position: absolute;
@@ -57,6 +64,7 @@ export const projectDetailStyles = `
   object-fit: contain;
 }
 
+/* Placeholder when there is no video yet */
 .videography-empty {
   position: absolute;
   inset: 0;
@@ -67,6 +75,7 @@ export const projectDetailStyles = `
   gap: 24px;
 }
 
+/* Round play icon in the placeholder */
 .videography-empty-play {
   width: 110px;
   height: 110px;
@@ -80,6 +89,7 @@ export const projectDetailStyles = `
   font-size: 28px;
 }
 
+/* Text under the play icon */
 .videography-empty-text {
   color: var(--text-muted);
   font-size: 10px;
@@ -90,6 +100,7 @@ export const projectDetailStyles = `
 
 /* ---------- Meta strip ---------- */
 
+/* Strip with the main facts */
 .videography-meta {
   margin: 0;
   display: grid;
@@ -97,15 +108,18 @@ export const projectDetailStyles = `
   border-bottom: 1px solid var(--line);
 }
 
+/* One fact */
 .videography-meta div {
   padding: 26px 24px 26px 0;
 }
 
+/* Line between the facts */
 .videography-meta div + div {
   padding-left: 24px;
   border-left: 1px solid var(--line);
 }
 
+/* Small labels of the facts and the credits */
 .videography-meta dt,
 .videography-credits dt {
   color: var(--text-muted);
@@ -115,10 +129,12 @@ export const projectDetailStyles = `
   text-transform: uppercase;
 }
 
+/* Space under the fact label */
 .videography-meta dt {
   margin-bottom: 10px;
 }
 
+/* Value of the fact */
 .videography-meta dd {
   margin: 0;
   color: var(--text);
@@ -130,6 +146,7 @@ export const projectDetailStyles = `
 
 /* ---------- Intro ---------- */
 
+/* Quote on the left and description on the right */
 .videography-intro {
   margin-top: 120px;
   display: grid;
@@ -138,6 +155,7 @@ export const projectDetailStyles = `
   align-items: start;
 }
 
+/* Big italic quote */
 .videography-quote {
   position: relative;
   margin: 0;
@@ -151,6 +169,7 @@ export const projectDetailStyles = `
   letter-spacing: -0.01em;
 }
 
+/* Burgundy quotation mark above the quote */
 .videography-quote::before {
   content: '“';
   position: absolute;
@@ -163,6 +182,7 @@ export const projectDetailStyles = `
   opacity: 0.6;
 }
 
+/* Paragraphs of the description */
 .videography-about p {
   margin: 0 0 20px;
   color: var(--text-muted);
@@ -171,16 +191,19 @@ export const projectDetailStyles = `
   line-height: 1.95;
 }
 
+/* First paragraph is brighter and bigger */
 .videography-about p:first-of-type {
   color: var(--text);
   font-size: 17px;
   line-height: 1.8;
 }
 
+/* Credits list under the description */
 .videography-credits {
   margin: 45px 0 0;
 }
 
+/* One credit, label on the left and name on the right */
 .videography-credits div {
   padding: 15px 0;
   display: flex;
@@ -190,10 +213,12 @@ export const projectDetailStyles = `
   border-top: 1px solid var(--line);
 }
 
+/* Line under the last credit */
 .videography-credits div:last-child {
   border-bottom: 1px solid var(--line);
 }
 
+/* Name in the credit */
 .videography-credits dd {
   margin: 0;
   color: var(--text);
@@ -205,10 +230,12 @@ export const projectDetailStyles = `
 
 /* ---------- Sections ---------- */
 
+/* Space above each section */
 .videography-section {
   margin-top: 140px;
 }
 
+/* Label and title of a section */
 .videography-section-head {
   margin-bottom: 50px;
   display: flex;
@@ -217,10 +244,12 @@ export const projectDetailStyles = `
   gap: 60px;
 }
 
+/* Less space under the label inside a section */
 .videography-section-head .videography-label {
   margin-bottom: 14px;
 }
 
+/* Section title */
 .videography-section-head h2 {
   margin: 0;
   color: var(--text);
@@ -230,6 +259,7 @@ export const projectDetailStyles = `
   line-height: 0.95;
 }
 
+/* Short text next to the section title */
 .videography-section-head p {
   max-width: 360px;
   margin: 0 0 6px;
@@ -241,6 +271,7 @@ export const projectDetailStyles = `
 
 /* ---------- Process timeline ---------- */
 
+/* Four steps in a row */
 .videography-process {
   margin: 0;
   padding: 0;
@@ -250,11 +281,13 @@ export const projectDetailStyles = `
   gap: 30px;
 }
 
+/* One step */
 .videography-process li {
   position: relative;
   padding-top: 34px;
 }
 
+/* Line that joins the steps */
 .videography-process li::before {
   content: '';
   position: absolute;
@@ -265,10 +298,12 @@ export const projectDetailStyles = `
   background: var(--line);
 }
 
+/* The last step has no line after it */
 .videography-process li:last-child::before {
   right: 0;
 }
 
+/* Round dot at the start of each step */
 .videography-process li::after {
   content: '';
   position: absolute;
@@ -281,6 +316,7 @@ export const projectDetailStyles = `
   background: var(--background);
 }
 
+/* Step number */
 .videography-process-number {
   display: block;
   margin-bottom: 10px;
@@ -290,6 +326,7 @@ export const projectDetailStyles = `
   letter-spacing: 2.5px;
 }
 
+/* Step title */
 .videography-process h3 {
   margin: 0 0 12px;
   color: var(--text);
@@ -299,6 +336,7 @@ export const projectDetailStyles = `
   line-height: 1;
 }
 
+/* Step text */
 .videography-process p {
   margin: 0;
   max-width: 280px;
@@ -310,6 +348,7 @@ export const projectDetailStyles = `
 
 /* ---------- Nav ---------- */
 
+/* Back and next links at the bottom */
 .videography-nav {
   margin-top: 140px;
   padding-top: 40px;
@@ -320,12 +359,14 @@ export const projectDetailStyles = `
   border-top: 1px solid var(--line);
 }
 
+/* Style of the links */
 .videography-nav a {
   display: block;
   text-decoration: none;
   color: var(--text);
 }
 
+/* Small label above the link title */
 .videography-nav-label {
   display: block;
   margin-bottom: 8px;
@@ -336,6 +377,7 @@ export const projectDetailStyles = `
   text-transform: uppercase;
 }
 
+/* Big link title */
 .videography-nav-title {
   display: block;
   font-family: 'Cormorant Garamond', serif;
@@ -345,16 +387,19 @@ export const projectDetailStyles = `
   transition: color 0.3s ease;
 }
 
+/* Next link on the right */
 .videography-nav a:last-child {
   text-align: right;
 }
 
+/* Title changes colour on hover */
 .videography-nav a:hover .videography-nav-title {
   color: var(--burgundy-light);
 }
 
 /* ---------- Responsive ---------- */
 
+/* Tablets and small laptops: less spacing and fewer columns */
 @media (max-width: 900px) {
   .videography-page {
     padding: 75px 30px 110px;
@@ -404,6 +449,7 @@ export const projectDetailStyles = `
   }
 }
 
+/* Phones: one column and smaller text */
 @media (max-width: 600px) {
   .videography-page {
     min-height: auto;
@@ -459,6 +505,7 @@ export const projectDetailStyles = `
     right: 0;
   }
 }
+/* Single big image, used by the Swordmaiden page */
 .videography-hero-image {
   width: 100%;
   overflow: hidden;
@@ -467,12 +514,14 @@ export const projectDetailStyles = `
   background: var(--background-soft);
 }
 
+/* Image keeps its proportions */
 .videography-hero-image img {
   width: 100%;
   height: auto;
   display: block;
 }
 
+/* Phones: smaller rounded corners */
 @media (max-width: 600px) {
   .videography-hero-image {
     border-radius: 12px;
@@ -481,17 +530,20 @@ export const projectDetailStyles = `
 
 /* ---------- Image galleries ---------- */
 
+/* Row of images at the top of the Plant Buddy page */
 .project-hero-gallery {
   display: grid;
   gap: 18px;
   align-items: start;
 }
 
+/* Facts strip right under the images */
 .project-hero-gallery + .videography-meta {
   margin-top: 16px;
   border-top: 1px solid var(--line);
 }
 
+/* Two images side by side */
 .project-gallery {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -499,10 +551,12 @@ export const projectDetailStyles = `
   align-items: start;
 }
 
+/* One image with its caption */
 .project-figure {
   margin: 0;
 }
 
+/* Frame around the image */
 .project-figure-frame {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -510,17 +564,20 @@ export const projectDetailStyles = `
   background: var(--background-soft);
 }
 
+/* Image fills the frame */
 .project-figure-frame img {
   width: 100%;
   height: auto;
   display: block;
 }
 
+/* Top images have the same height and are cropped to fit */
 .project-hero-gallery .project-figure-frame img {
   height: clamp(280px, 38vw, 560px);
   object-fit: cover;
 }
 
+/* Small caption under the image */
 .project-figure figcaption {
   padding: 12px 4px 0;
   color: var(--text-muted);
@@ -530,12 +587,14 @@ export const projectDetailStyles = `
   text-transform: uppercase;
 }
 
+/* Tablets and small laptops: top images are shorter */
 @media (max-width: 900px) {
   .project-hero-gallery .project-figure-frame img {
     height: clamp(220px, 40vw, 360px);
   }
 }
 
+/* Phones: images go one under the other */
 @media (max-width: 600px) {
   .project-hero-gallery,
   .project-gallery {

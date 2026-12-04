@@ -1,26 +1,44 @@
 {
   "compilerOptions": {
+    // Where TypeScript keeps its cache so the next check is faster
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    // Modern JavaScript, the browser runs it as it is
     "target": "es2023",
+    // Types for modern JavaScript and the browser (window, document)
     "lib": ["ES2023", "DOM"],
+    // The code uses import and export
     "module": "esnext",
+    // Types for Vite things like import.meta.env and image imports
     "types": ["vite/client"],
+    // Allows importing files like .png and .jpg
     "allowArbitraryExtensions": true,
+    // Does not check the types inside node_modules
     "skipLibCheck": true,
 
     /* Bundler mode */
+    // Imports are found the way Vite finds them
     "moduleResolution": "bundler",
+    // Allows imports that end in .tsx, like in main.tsx
     "allowImportingTsExtensions": true,
+    // Type imports must say type, so they are removed from the final code
     "verbatimModuleSyntax": true,
+    // Every file counts as its own module
     "moduleDetection": "force",
+    // TypeScript only checks the code, Vite builds the files
     "noEmit": true,
+    // Lets me write JSX without importing React in every file
     "jsx": "react-jsx",
 
     /* Linting */
+    // Error for variables that are never used
     "noUnusedLocals": true,
+    // Error for function parameters that are never used
     "noUnusedParameters": true,
+    // Only TypeScript that can be removed without changing the code
     "erasableSyntaxOnly": true,
+    // Error when a switch case runs into the next one by mistake
     "noFallthroughCasesInSwitch": true
   },
+  // Checks everything in the src folder
   "include": ["src"]
 }

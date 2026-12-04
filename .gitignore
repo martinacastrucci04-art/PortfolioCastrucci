@@ -1,4 +1,8 @@
+# Installed packages, npm installs them again
 node_modules
+# The built site, the pipeline makes it
 dist
+# Folder info files made by macOS
 .DS_Store
+# Local Claude settings
 .claude

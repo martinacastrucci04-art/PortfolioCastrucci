@@ -1,9 +1,10 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+// Vite settings, docs at https://vite.dev/config/
 export default defineConfig({
+  // Lets Vite build the React code
   plugins: [react()],
-  // Set BASE_PATH (e.g. /PortfolioCastrucci/) when deploying to a sub-folder.
+  // BASE_PATH is set when the site goes in a sub-folder, like /PortfolioCastrucci/, otherwise it is /
   base: process.env.BASE_PATH ?? '/',
 })
