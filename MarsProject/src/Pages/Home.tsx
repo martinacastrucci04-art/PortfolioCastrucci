@@ -19,13 +19,6 @@ const contactLinks: ContactLink[] = [
   },
   {
     number: '02',
-    label: 'Instagram',
-    value: '@martinacastrucci_',
-    href: 'https://www.instagram.com/martinacastrucci_/',
-    external: true,
-  },
-  {
-    number: '03',
     label: 'LinkedIn',
     value: 'Martina Castrucci',
     href: 'https://www.linkedin.com/in/martina-castrucci-48967a439/',
